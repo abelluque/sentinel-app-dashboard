@@ -1,0 +1,9 @@
+oc new-build --name=sentinel-dashboard --strategy=docker --binary
+
+oc start-build sentinel-dashboard --from-dir=. --follow
+
+oc new-app sentinel-dashboard -e SENTINEL_API_URL=http://sentinel-api.t-moviles-ai.svc.cluster.local:8080/predict
+
+oc set env deployment/sentinel-dashboard   STREAMLIT_SERVER_ENABLE_CORS=false   STREAMLIT_SERVER_ENABLE_XSRF_PROTECTION=false   STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+
+oc expose svc/sentinel-dashboard
